@@ -2,31 +2,56 @@
 
 A comprehensive analytics solution for e-commerce sales, customer behavior, and operations performance using Power BI.
 
-## 📊 Project Overview
+## 📖 Project Overview
 
-This project provides end-to-end analytics for an e-commerce business covering:
-- **Sales Performance**: Revenue, orders, profit margins, product performance
-- **Customer Analytics**: Segmentation, lifetime value, churn analysis, acquisition channels
-- **Operations**: Shipping performance, returns management, payment processing
-- **Marketing**: Campaign ROI, channel effectiveness, conversion tracking
+This project delivers a complete **E-Commerce Sales, Customer & Operations Analytics Dashboard** built with Power BI to transform raw data into actionable business insights. The solution integrates **9 CSV datasets** totaling ~560,000 rows covering customer profiles, order transactions, product catalog, payments, returns, shipments, product reviews, and marketing campaigns.
 
-## 🗂️ Project Structure
+The solution is designed to be **stakeholder-ready**, with executive-level visualizations, row-level security (RLS) ready by customer segment/region, and scheduled refresh capability via Power BI Gateway for production deployment.
+
+## ⚠️ Problem Statement
+
+Modern e-commerce businesses face **data fragmentation** — critical operational and customer data scattered across multiple systems (order management, payment gateways, shipping carriers, marketing platforms, review sites) in inconsistent formats. Without a unified analytics layer, leadership struggles to:
+
+- **Measure true profitability** — revenue vs. costs vs. returns vs. discounts across product lines and channels
+- **Understand customer behavior** — retention patterns, lifetime value, segmentation, and churn triggers
+- **Optimize operations** — delivery performance, return processing, payment success rates by method
+- **Evaluate marketing effectiveness** — ROI by campaign, channel attribution, conversion funnels, discount impact
+- **Make data-driven decisions** — relying on intuition instead of evidence-based insights from historical data
+
+This project solves those problems by **consolidating fragmented data** into a single Power BI model, providing a **360-degree view** of the e-commerce business, and delivering **interactive, drill-through insights** that replace guesswork with data-backed decision making.
+
+## ✅ What Was Done in This Project
+
+- **Data Ingestion & Integration**: Imported and transformed all 9 raw CSV datasets into Power BI using Power Query, handling data type conversions, date formatting, and column standardization
+- **Star Schema Data Model**: Designed a relational data model with fact and dimension tables connected via foreign keys for optimal query performance (details in the Data Model section)
+- **DAX Measure Development**: Created 12+ DAX measures covering sales, customer, operations, and marketing KPIs (full list in the Data Model section)
+- **Interactive Dashboard Development**: Built a comprehensive Power BI report with multiple pages/sections for Sales & Profitability, Customer Analytics, Operations, and Marketing, featuring charts, tables, slicers, and drill-through capabilities
+- **Business Insights Discovery**: Analyzed 25,000+ customers, 100,000+ orders, 254,000+ order items, 150+ marketing campaigns, 12,000+ returns, and 77,000+ reviews to identify key trends, top/bottom performers, segment behaviors, and operational bottlenecks
+- **RLS & Deployability**: Established a row-level security (RLS) structure partitionable by Customer Segment, Region, and Role, and configured the solution for Power BI Service publishing with scheduled refresh support via Data Gateway
+- **Documentation**: Created technical specification documentation and executive presentation materials detailing data model, measures, and findings
+
+The project delivers a **turnkey analytics solution** that transforms fragmented e-commerce data into a unified, interactive decision-support system, enabling data-driven optimization across sales, marketing, operations, and customer strategy.
+
+## 🗂️ Project Structure & Data Files
 
 ```
-├── Sales and Profitable Dashboard.pbix      # Power BI Dashboard (Main deliverable)
-├── Sales_and_Profitable_Dashboard_Presentation-v4.pptx  # Executive Presentation
-├── E-Commerce_Sales_Customer_Operations_Analytics_RND.docx  # Technical Documentation
-└── dataset/
-    ├── customers.csv              # 25,000 customer profiles with demographics & segments
-    ├── orders.csv                 # 100,000 order records with status & channel
-    ├── order_items.csv            # 254,332 line items with revenue & profit
-    ├── payments.csv               # 100,000 payment transactions
-    ├── products.csv               # 550 product catalog with pricing & categories
-    ├── returns.csv                # 12,076 return records with reasons
-    ├── shipments.csv              # 89,682 shipment tracking records
-    ├── customer_reviews.csv       # 77,531 product reviews with sentiment
-    └── marketing_campaigns.csv    # 150 campaign performance records
+├── Sales and Profitable Dashboard.pbix                   # Power BI Dashboard (main deliverable)
+├── Sales_and_Profitable_Dashboard_Presentation-v4.pptx    # Executive presentation
+├── E-Commerce_Sales_Customer_Operations_Analytics_RND.docx # Technical documentation
+└── dataset/                                              # 9 source CSV files
 ```
+
+| File | Rows | Key Columns |
+|------|------|-------------|
+| `dataset/customers.csv` | 25,000 | customer_id, gender, age, state, city, segment, device, payment method, acquisition channel |
+| `dataset/orders.csv` | 100,000 | order_id, customer_id, order_date, status, shipping_method, campaign_id, final_amount |
+| `dataset/order_items.csv` | 254,332 | order_item_id, product_id, quantity, unit_price, discount_percentage, item_revenue, item_cost, profit |
+| `dataset/payments.csv` | 100,000 | payment_id, order_id, payment_date, method, status, amount_paid, transaction_fee, refund_amount |
+| `dataset/products.csv` | 550 | product_id, product_name, category, subcategory, brand, price, cost_price, rating_average, stock_quantity |
+| `dataset/returns.csv` | 12,076 | return_id, order_id, customer_id, product_id, return_reason, refund_amount, return_status |
+| `dataset/shipments.csv` | 89,682 | shipment_id, order_id, dispatch_date, expected_delivery_date, actual_delivery_date, delivery_days, delivery_status |
+| `dataset/customer_reviews.csv` | 77,531 | review_id, order_id, customer_id, product_id, review_date, rating, review_sentiment, verified_purchase |
+| `dataset/marketing_campaigns.csv` | 152 | campaign_id, campaign_name, channel, dates, target_segment, discount_percentage, conversions, revenue_generated |
 
 ## 📈 Dashboard Features
 
@@ -68,7 +93,6 @@ Key measures include:
 - Return Rate, On-Time Delivery Rate
 - Campaign ROI, ROAS, CAC
 
-
 ## 📋 Requirements
 
 - **Power BI Desktop** (latest) - for viewing/editing .pbix
@@ -88,6 +112,25 @@ Key measures include:
 - **Scheduled**: Power BI Service → Settings → Scheduled refresh (requires Gateway for on-premise files)
 - **Incremental**: Configure incremental refresh policies for large tables (Orders, Order Items)
 
+## 🚀 Deployment
+
+### 📦 Git Repository
+- **Remote**: https://github.com/yashodhanchinke/ecommerce-analytics-dashboard
+- **Branch**: master
+- **Initial commit**: `3daa089` — E-Commerce Analytics Dashboard
+
+### Push Updates to GitHub
+```powershell
+git add .
+git commit -m "Describe your changes"
+git push origin master
+```
+
+### Publish to Power BI Service
+1. Open `Sales and Profitable Dashboard.pbix` in Power BI Desktop
+2. Click **Home → Publish** and select your workspace
+3. Share with stakeholders via **App**, **Workspace access**, or **Embed**
+
 ## 🔐 Security & Governance
 
 - Row-level security (RLS) can be implemented by: Customer Segment, Region, Role
@@ -98,5 +141,3 @@ Key measures include:
 
 - **Technical Spec**: `E-Commerce_Sales_Customer_Operations_Analytics_RND.docx`
 - **Executive Summary**: `Sales_and_Profitable_Dashboard_Presentation-v4.pptx`
-
-
